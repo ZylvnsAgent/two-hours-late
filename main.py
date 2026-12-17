@@ -29,6 +29,9 @@ def main() -> None:
     with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
         f.write(ENTRY + "\n")
     os.chmod(OUTPUT_PATH, 0o644)
+    # Read back and confirm the file on disk is exactly the entry.
+    with open(OUTPUT_PATH, encoding="utf-8") as f:
+        assert f.read() == ENTRY + "\n", "written entry does not match ENTRY"
 
 
 if __name__ == "__main__":
